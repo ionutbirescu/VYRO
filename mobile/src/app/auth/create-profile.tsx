@@ -4,7 +4,7 @@ import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View
 
 import { api } from '@/api/client';
 import { useAuth } from '@/contexts/auth';
-import { AccentColor, BrandColors, Spacing } from '@/constants/theme';
+import { AccentColor, BrandColors, InterFonts, Spacing } from '@/constants/theme';
 import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
