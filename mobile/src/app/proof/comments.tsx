@@ -24,6 +24,22 @@ import { timeAgo } from '@/utils/time';
 
 type Comment = Schemas['Comment'];
 
+function notify(title: string, message?: string) {
+  if (Platform.OS === 'web') window.alert(message ? `${title}\n\n${message}` : title);
+  else Alert.alert(title, message);
+}
+
+function confirm(title: string, message: string | undefined, confirmLabel: string, onYes: () => void) {
+  if (Platform.OS === 'web') {
+    if (window.confirm(message ? `${title}\n\n${message}` : title)) onYes();
+    return;
+  }
+  Alert.alert(title, message, [
+    { text: 'Cancel', style: 'cancel' },
+    { text: confirmLabel, style: 'destructive', onPress: onYes },
+  ]);
+}
+
 /** Comments under one proof, newest first: /proof/comments?proof_id=…&title=… */
 export default function CommentsScreen() {
   const colors = useTheme();
@@ -80,41 +96,31 @@ export default function CommentsScreen() {
       setComments((prev) => [data, ...prev]);
       setText('');
     } else {
-      Alert.alert('Could not post your comment', 'Try again.');
+      notify('Could not post your comment', 'Try again.');
     }
     setSending(false);
   }
 
+  async function deleteComment(comment: Comment) {
+    const { response } = await api.DELETE('/v1/comments/{comment_id}', {
+      params: { path: { comment_id: comment.id } },
+    });
+    if (response.ok) setComments((prev) => prev.filter((c) => c.id !== comment.id));
+    else notify('Could not delete it', 'Try again.');
+  }
+
+  async function reportComment(comment: Comment) {
+    const { error } = await api.POST('/v1/reports', {
+      body: { target_type: 'comment', target_id: comment.id, reason: 'Reported from the app' },
+    });
+    notify(error ? 'Could not send the report' : 'Thanks, we will take a look.');
+  }
+
   function showActions(comment: Comment) {
     if (comment.can_delete) {
-      Alert.alert('Delete this comment?', undefined, [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Delete',
-          style: 'destructive',
-          onPress: async () => {
-            const { response } = await api.DELETE('/v1/comments/{comment_id}', {
-              params: { path: { comment_id: comment.id } },
-            });
-            if (response.ok) setComments((prev) => prev.filter((c) => c.id !== comment.id));
-            else Alert.alert('Could not delete it', 'Try again.');
-          },
-        },
-      ]);
+      confirm('Delete this comment?', undefined, 'Delete', () => deleteComment(comment));
     } else {
-      Alert.alert('Report this comment?', 'We review every report.', [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Report',
-          style: 'destructive',
-          onPress: async () => {
-            const { error } = await api.POST('/v1/reports', {
-              body: { target_type: 'comment', target_id: comment.id, reason: 'Reported from the app' },
-            });
-            Alert.alert(error ? 'Could not send the report' : 'Thanks, we will take a look.');
-          },
-        },
-      ]);
+      confirm('Report this comment?', 'We review every report.', 'Report', () => reportComment(comment));
     }
   }
 

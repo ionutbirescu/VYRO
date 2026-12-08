@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Alert, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { api } from '@/api/client';
@@ -14,6 +14,11 @@ import { useTheme } from '@/hooks/use-theme';
 
 // How many recent proofs the challenge screen shows; "See all" opens the rest.
 const ACTIVITY_PREVIEW = 3;
+
+function notify(title: string, message?: string) {
+  if (Platform.OS === 'web') window.alert(message ? `${title}\n\n${message}` : title);
+  else Alert.alert(title, message);
+}
 
 const DIFFICULTY_LABEL: Record<number, { label: string; color: string }> = {
   1: { label: 'Easy', color: '#22c55e' },
@@ -66,7 +71,7 @@ export default function ChallengeScreen() {
       body: rec ? { recommendation_id: rec } : undefined,
     });
     if (error) {
-      Alert.alert('Could not join', 'Try again later.');
+      notify('Could not join', 'Try again later.');
     } else {
       const { data } = await api.GET('/v1/challenges/{challenge_id}', {
         params: { path: { challenge_id: challenge.id } },
@@ -78,23 +83,28 @@ export default function ChallengeScreen() {
     setJoining(false);
   }
 
-  async function handleLeave() {
+  async function leaveChallenge() {
     if (!challenge) return;
+    setJoining(true);
+    await api.POST('/v1/challenges/{challenge_id}/leave', {
+      params: { path: { challenge_id: challenge.id } },
+    });
+    const { data } = await api.GET('/v1/challenges/{challenge_id}', {
+      params: { path: { challenge_id: challenge.id } },
+    });
+    if (data) setChallenge(data);
+    setJoining(false);
+  }
+
+  function handleLeave() {
+    if (!challenge) return;
+    if (Platform.OS === 'web') {
+      if (window.confirm('Leave challenge?\n\nYour progress will be lost.')) leaveChallenge();
+      return;
+    }
     Alert.alert('Leave challenge?', 'Your progress will be lost.', [
       { text: 'Cancel', style: 'cancel' },
-      {
-        text: 'Leave', style: 'destructive', onPress: async () => {
-          setJoining(true);
-          await api.POST('/v1/challenges/{challenge_id}/leave', {
-            params: { path: { challenge_id: challenge.id } },
-          });
-          const { data } = await api.GET('/v1/challenges/{challenge_id}', {
-            params: { path: { challenge_id: challenge.id } },
-          });
-          if (data) setChallenge(data);
-          setJoining(false);
-        },
-      },
+      { text: 'Leave', style: 'destructive', onPress: leaveChallenge },
     ]);
   }
 
