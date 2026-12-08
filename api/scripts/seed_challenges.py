@@ -1104,4 +1104,196 @@ CHALLENGES: list[dict] = [
             ),
         ],
     ),
+    # ── NUTRITION (30-day) ───────────────────────────────────────────────
+    dict(
+        category=Category.NUTRITION,
+        title="30-Day Mindful Eating",
+        description="A month of eating with attention instead of on autopilot. No restriction — just noticing what, how, and why you eat.",
+        difficulty=2,
+        duration_days=30,
+        tasks=gen_tasks(
+            [
+                (
+                    "Day {day}: Eat without screens",
+                    "Have at least one meal today with no phone, TV or laptop. Just the food.",
+                    "Photo of your screen-free meal",
+                ),
+                (
+                    "Day {day}: Slow down",
+                    "Chew each bite at least 15 times at one meal. Notice how it changes the meal.",
+                    "Photo of the meal you ate slowly",
+                ),
+                (
+                    "Day {day}: Hunger check",
+                    "Before eating, rate your hunger 1–10. Write it down.",
+                    "Photo of your hunger rating",
+                ),
+                (
+                    "Day {day}: Plate it properly",
+                    "Serve your meal on a plate at a table, even if it's a simple meal.",
+                    "Photo of your plated meal",
+                ),
+                (
+                    "Day {day}: Notice fullness",
+                    "Stop eating at 80 % full today, at least once. Notice the difference.",
+                    "Brief note on how it felt",
+                ),
+                (
+                    "Day {day}: One new food",
+                    "Try one ingredient or dish you haven't had before.",
+                    "Photo of the new food",
+                ),
+                (
+                    "Day {day}: Gratitude for food",
+                    "Before one meal, take 10 seconds to think about where the food came from.",
+                    "Photo of that meal",
+                ),
+            ],
+            30,
+        ),
+    ),
+    # ── SLEEP (30-day) ───────────────────────────────────────────────────
+    dict(
+        category=Category.SLEEP,
+        title="30-Day Sleep Reset",
+        description="A full month to rebuild your sleep from the ground up — consistent timing, a real wind-down, and a bedroom built for rest.",
+        difficulty=2,
+        duration_days=30,
+        tasks=gen_tasks(
+            [
+                (
+                    "Day {day}: Fixed bedtime",
+                    "Go to bed at the same time as yesterday, within 15 minutes.",
+                    "Screenshot of your alarm or bedtime reminder",
+                ),
+                (
+                    "Day {day}: Caffeine cutoff",
+                    "No caffeine after 2 pm today.",
+                    "Photo of your last coffee or tea before the cutoff",
+                ),
+                (
+                    "Day {day}: Wind-down ritual",
+                    "Spend {week}0 minutes before bed on something calming: reading, stretching, tea.",
+                    "Photo of your wind-down activity",
+                ),
+                (
+                    "Day {day}: Dark, cool room",
+                    "Check your bedroom is dark and around 18–20 °C before you sleep.",
+                    "Photo of your bedroom setup",
+                ),
+                (
+                    "Day {day}: Morning light",
+                    "Get outside or by a window within 30 minutes of waking.",
+                    "Selfie in the morning light",
+                ),
+                (
+                    "Day {day}: Sleep log",
+                    "Note your bedtime, estimated time to fall asleep, and wake-up time.",
+                    "Photo of your sleep log entry",
+                ),
+                (
+                    "Day {day}: Screen curfew",
+                    "No screens for the last 60 minutes before bed.",
+                    "Photo of your phone face-down at your cut-off time",
+                ),
+            ],
+            30,
+        ),
+    ),
+    # ── PRODUCTIVITY (30-day) ────────────────────────────────────────────
+    dict(
+        category=Category.PRODUCTIVITY,
+        title="30-Day Habit Builder",
+        description="A month of small, deliberate wins: one focused block, one priority list, one review — every single day, until it's automatic.",
+        difficulty=3,
+        duration_days=30,
+        tasks=gen_tasks(
+            [
+                (
+                    "Day {day}: Top three",
+                    "Write your 3 most important tasks for today before 9 am. Finish all three.",
+                    "Photo of your list, ticked off",
+                ),
+                (
+                    "Day {day}: Focus block",
+                    "Work for {week}5 minutes with every notification off.",
+                    "Photo of your timer at the end of the block",
+                ),
+                (
+                    "Day {day}: Inbox zero attempt",
+                    "Clear your inbox or messages down to the ones that truly need a reply.",
+                    "Screenshot of your inbox count afterwards",
+                ),
+                (
+                    "Day {day}: Plan tomorrow tonight",
+                    "Before finishing today, write tomorrow's top 3 tasks.",
+                    "Photo of tomorrow's plan",
+                ),
+                (
+                    "Day {day}: Single-task hour",
+                    "Pick one hour today and do only one thing in it — no switching.",
+                    "Photo of what you worked on",
+                ),
+                (
+                    "Day {day}: Declutter",
+                    "Spend 10 minutes tidying your desk, desktop, or workspace.",
+                    "Before/after photo of your space",
+                ),
+                (
+                    "Day {day}: Weekly review",
+                    "Spend 15 minutes reviewing what got done this week and what didn't.",
+                    "Photo of your review notes",
+                ),
+            ],
+            30,
+        ),
+    ),
+    # ── SOCIAL (30-day) ──────────────────────────────────────────────────
+    dict(
+        category=Category.SOCIAL,
+        title="30-Day Kindness Challenge",
+        description="One small act of connection or kindness every day for a month — toward friends, family, strangers, and sometimes yourself.",
+        difficulty=1,
+        duration_days=30,
+        tasks=gen_tasks(
+            [
+                (
+                    "Day {day}: Reach out",
+                    "Message someone you haven't spoken to in a while, just to check in.",
+                    "Screenshot of your sent message (blur names if you like)",
+                ),
+                (
+                    "Day {day}: Genuine compliment",
+                    "Give someone a specific, sincere compliment in person or online.",
+                    "Brief note on how it felt to give it",
+                ),
+                (
+                    "Day {day}: Stranger kindness",
+                    "Do something kind for someone you don't know — hold a door, leave a good review, help with bags.",
+                    "Brief note on what you did",
+                ),
+                (
+                    "Day {day}: Real conversation",
+                    "Ask someone a question you actually want the answer to, then just listen.",
+                    "Note on what you learned",
+                ),
+                (
+                    "Day {day}: Thank-you",
+                    "Thank someone specifically for something they did, however small.",
+                    "Brief note on their reaction",
+                ),
+                (
+                    "Day {day}: Plan time together",
+                    "Suggest a concrete plan with someone — coffee, a call, a walk.",
+                    "Screenshot of the plan you made",
+                ),
+                (
+                    "Day {day}: Kindness to yourself",
+                    "Do one thing today purely because it's good for you, not because it's productive.",
+                    "Photo of what you did for yourself",
+                ),
+            ],
+            30,
+        ),
+    ),
 ]

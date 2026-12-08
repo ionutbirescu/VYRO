@@ -4,7 +4,7 @@ import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View
 
 import { api } from '@/api/client';
 import { useAuth } from '@/contexts/auth';
-import { AccentColor, BrandColors, Spacing } from '@/constants/theme';
+import { AccentColor, BrandColors, InterFonts, Spacing } from '@/constants/theme';
 import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -176,10 +176,12 @@ const styles = StyleSheet.create({
     maxWidth: 440,
   },
   logo: {
+    fontFamily: InterFonts.bold,
     fontSize: 28,
-    fontWeight: '900',
+    lineHeight: 40,
     color: BrandColors.pink,
     letterSpacing: 4,
+    paddingLeft: 4, // balances the trailing letter-spacing so the word stays centred
     marginBottom: Spacing.two,
   },
   heading: { textAlign: 'center' },

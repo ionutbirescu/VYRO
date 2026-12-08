@@ -28,7 +28,7 @@ services:
     build: ./api
     # Root, so it can write proof photos to the mounted api/.uploads. Local only.
     user: root
-    command: sh -c "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+    command: sh -c "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload --reload-dir /srv/app"
     environment:
       VYRO_ENV: local
       VYRO_AUTH_MODE: dev
