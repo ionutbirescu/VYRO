@@ -8,7 +8,6 @@
     "scheme": "vyro",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon",
       "bundleIdentifier": "com.ionutbirescu.vyro",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
@@ -40,7 +39,14 @@
       "expo-font",
       "expo-image",
       "expo-status-bar",
-      "expo-web-browser"
+      "expo-web-browser",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "VYRO needs camera access to let you submit proof photos.",
+          "microphonePermission": false
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
